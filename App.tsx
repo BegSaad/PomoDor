@@ -1,10 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native'
-
+import SplashScreen from './src/screens/SplashScreen'
 const App = () => {
   return (
-    <View>
-      <Text>pomodoro</Text>
-    </View>
+  <SplashScreen/>
   )
 }
 
