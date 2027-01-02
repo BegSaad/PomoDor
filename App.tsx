@@ -1,11 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native'
-import SplashScreen from './src/screens/SplashScreen'
+import React from 'react';
+import AppStack from './src/navigation/appStack'
+
 const App = () => {
-  return (
-  <SplashScreen/>
-  )
-}
+  return <AppStack />;
+};
 
-export default App
-
-const styles = StyleSheet.create({})
+export default App;

@@ -1,17 +1,43 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React ,{ useEffect } from 'react'
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
+import type { RootStackParamList } from '../navigation/types';
+
+type NavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'SplashScreen'
+>;
 
 const SplashScreen = () => {
-  useEffect(()=>{
-    console.log('saad is coding')
-  })
+
+  const navigation = useNavigation<NavigationProp>();
+
+  const onPressHandler = () => {
+    console.log('Saad has pressed TouchableOpacity button');
+
+    navigation.navigate('TimerScreen');
+  };
+
   return (
     <View>
-      <Text>first  jjj jjj jjj jjj jj saad beg </Text>
+      <Text>Focused time is the best time</Text>
+
+      <TouchableOpacity
+        style={{
+          height: 50,
+          width: 100,
+          backgroundColor: 'green',
+        }}
+        onPress={onPressHandler}
+      >
+        <Text>Press Here</Text>
+      </TouchableOpacity>
     </View>
-  )
-}
+  );
+};
 
-export default SplashScreen
+export default SplashScreen;
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({});
